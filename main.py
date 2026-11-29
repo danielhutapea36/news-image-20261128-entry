@@ -52,6 +52,8 @@ def read_image():
             "%s is %dx%d, expected %dx%d"
             % (IMAGE_NAME, width, height, EXPECTED_SIDE, EXPECTED_SIDE)
         )
+    if not blob.endswith(b"IEND" + b"\xaeB`\x82"):
+        raise ValueError("%s is truncated: no IEND chunk at the end" % IMAGE_NAME)
     return path, blob, width, height
 
 
